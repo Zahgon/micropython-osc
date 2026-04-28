@@ -5,13 +5,13 @@ DEBUG = WARNING = INFO = ERROR = CRITICAL = None
 
 class Logger:
     def __init__(self, name):
-        self.name = name
+        pass
 
     def log(self, level=DEBUG, msg="", *args):
-        print("%s: %s" % (self.name, msg % args), file=sys.stderr)
+        pass
 
     def debug(self, msg, *args):
-        self.log(DEBUG, msg, *args)
+        pass
 
     exception = critical = error = warning = info = debug
 
@@ -24,4 +24,4 @@ def basicConfig(*args, **kwargs):
 
 
 def getLogger(name):
-    return log
+    pass

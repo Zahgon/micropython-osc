@@ -33,54 +33,19 @@ log = logging.getLogger(__name__)
 
 class ThreadedClient(threading.Thread):
     def __init__(self, host, port=None, start=False, timeout=3.0):
-        super(ThreadedClient, self).__init__()
-        self.host = host
-        self.port = port
-        self.timeout = timeout
-        self._q = queue.Queue()
-
-        if start:
-            self.start()
+        pass
 
     def run(self, *args, **kw):
-        self.client = Client((self.host, self.port))
-
-        while True:
-            msg = self._q.get()
-            if msg is None:
-                break
-
-            addr, msg = msg
-            log.debug("Sending OSC msg %s, %r", addr, msg)
-            self.client.send(addr, *msg)
-
-        self.client.close()
+        pass
 
     def send(self, addr, *args, **kw):
-        self._q.put((addr, args), timeout=kw.get('timeout', self.timeout))
+        pass
 
     def close(self, **kw):
-        timeout = kw.get('timeout', self.timeout)
-        log.debug("Emptying send queue...")
-
-        while True:
-            try:
-                self._q.get_nowait()
-            except queue.Empty:
-                break
-
-        if self.is_alive():
-            log.debug("Signalling OSC client thread to exit...")
-            self._q.put(None, timeout=timeout)
-
-            log.debug("Joining OSC client thread...")
-            self.join(timeout)
-
-            if self.is_alive():
-                log.warning("OSC client thread still alive after join().")
+        pass
 
     def __enter__(self):
-        return self
+        pass
 
     def __exit__(self, *args):
-        self.close()
+        pass

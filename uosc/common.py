@@ -37,27 +37,20 @@ class Bundle:
         ``Bundle`` instances or ``(oscaddress, *args)`` tuples.
 
         """
-        if items and (isinstance(items[0], (int, float)) or items[0] is TimetagNow):
-            self.timetag = items[0]
-            items = items[1:]
-        else:
-            self.timetag = time() + NTP_DELTA
-
-        self._items = list(items)
+        pass
 
     def add(self, *items):
-        self._items.extend(list(items))
+        pass
 
     def __iter__(self):
-        return iter(self._items)
+        pass
 
 
 def to_frac(t):
     """Return seconds and fractional part of NTP timestamp as 2-item tuple."""
-    sec = int(t)
-    return sec, int(abs(t - sec) * ISIZE)
+    pass
 
 
 def to_time(sec, frac):
     """Return NTP timestamp from integer seconds and fractional part."""
-    return sec + float(frac) / ISIZE
+    pass

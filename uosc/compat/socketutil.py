@@ -21,15 +21,8 @@ if not inet_ntop:
     _inet_ntop = ffilib.libc().func("s", "inet_ntop", "iPpi")
 
     def inet_ntop(af, addr):
-        buf = bytearray(INET_ADDRSTRLEN if af == socket.AF_INET else
-                        INET6_ADDRSTRLEN)
-        res = _inet_ntop(af, addr, buf, INET_ADDRSTRLEN)
-        return res
+        pass
 
 
 def get_hostport(addr):
-    if isinstance(addr, tuple):
-        return addr
-
-    af, addr, port = socket.sockaddr(addr)
-    return inet_ntop(af, addr), port
+    pass
